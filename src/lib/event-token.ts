@@ -7,7 +7,7 @@ export async function verifyEventToken(token: string): Promise<string> {
   const { payload } = await jwtVerify(token, secret, {
     algorithms: ["HS256"],
     issuer: "wikistudy",
-    audience: "notificationservice",
+    audience: "realtimeservice",
   });
 
   if (!payload.sub) {

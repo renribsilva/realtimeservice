@@ -1,7 +1,7 @@
 {
- "name": "notificationservice",
+ "name": "realtimeservice",
  "version": "1.0.0",
- "description": "WikiStudy real-time notification service",
+ "description": "WikiStudy real-time service",
  "main": "dist/server.js",
  "scripts": {
   "dev": "tsx watch src/server.ts",
@@ -13,6 +13,7 @@
  "license": "ISC",
  "type": "commonjs",
  "dependencies": {
+  "@fastify/cors": "^11.4.3",
   "@fastify/rate-limit": "^11.3.1",
   "dotenv": "^18.0.10",
   "fastify": "^5.12.10",

@@ -1,5 +1,10 @@
 import type { ServerResponse } from "node:http";
 
+type RealtimeEvent = {
+  event: string;
+  data: Record<string, unknown>;
+};
+
 const connections = new Map<string, Set<ServerResponse>>();
 
 export function addConnection(userId: string, response: ServerResponse) {
@@ -30,14 +35,14 @@ export function removeConnection(
   }
 }
 
-export function sendToUser(userId: string, data: unknown) {
+export function sendToUser(userId: string, event: RealtimeEvent) {
   const userConnections = connections.get(userId);
 
   if (!userConnections) {
     return 0;
   }
 
-  const message = `event: notification\ndata: ${JSON.stringify(data)}\n\n`;
+  const message = `event: realtime\ndata: ${JSON.stringify(event)}\n\n`;
 
   let sent = 0;
 

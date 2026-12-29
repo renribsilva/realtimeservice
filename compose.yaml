@@ -1,7 +1,7 @@
 services:
-  notificationservice:
+  realtimeservice:
     build: .
-    container_name: notificationservice
+    container_name: realtimeservice
     restart: unless-stopped
     env_file:
       - .env

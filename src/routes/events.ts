@@ -8,14 +8,17 @@ import { verifyEventToken } from "../lib/event-token.js";
 const eventsRoute: FastifyPluginAsync = async (app) => {
   app.get("/v1/events", async (request, reply) => {
     const authorization = request.headers.authorization;
+    const query = request.query as { token?: string };
 
-    if (!authorization?.startsWith("Bearer ")) {
+    const token = authorization?.startsWith("Bearer ")
+      ? authorization.slice(7)
+      : query.token;
+
+    if (!token) {
       return reply.code(401).send({
         error: "unauthorized",
       });
     }
-
-    const token = authorization.slice(7);
 
     let userId: string;
 
@@ -31,10 +34,21 @@ const eventsRoute: FastifyPluginAsync = async (app) => {
 
     const response = reply.raw;
 
+    const origin = request.headers.origin;
+
+    const allowedOrigins = [
+      "http://localhost:3000",
+      "https://wikistudy.vercel.app",
+    ];
+
     response.writeHead(200, {
       "Content-Type": "text/event-stream",
       "Cache-Control": "no-cache, no-transform",
-      Connection: "keep-alive",
+      ...(origin && allowedOrigins.includes(origin)
+        ? { "Access-Control-Allow-Origin": origin }
+        : {}),
+      "Vary": "Origin",
+      "Connection": "keep-alive",
       "X-Accel-Buffering": "no",
     });
 

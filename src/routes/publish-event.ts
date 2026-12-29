@@ -7,7 +7,8 @@ import { sendToUser } from "../lib/connections.js";
 
 const eventSchema = z.object({
   userId: z.string().uuid(),
-  notificationId: z.string().uuid(),
+  event: z.string().min(1).max(100),
+  data: z.record(z.string(), z.unknown()),
 });
 
 const publishEventRoute: FastifyPluginAsync = async (app) => {
@@ -42,10 +43,11 @@ const publishEventRoute: FastifyPluginAsync = async (app) => {
       });
     }
 
-    const { userId, notificationId } = result.data;
+    const { userId, event, data } = result.data;
 
     const delivered = sendToUser(userId, {
-      notificationId,
+      event,
+      data,
     });
 
     return {
